@@ -8444,8 +8444,8 @@ c	net/minecraft/unmapped/C_63401380	net/minecraft/client/gui/screen/menu/world/O
 	m	(II)V	m_86284043	changePage	
 		p	1		from	
 		p	2		to	
-	m	(Z)V	m_46820690	m_46820690	
-		p	1		p_1	
+	m	(Z)V	m_46820690	setActive	
+		p	1		active	
 	m	(IILnet/minecraft/unmapped/C_63401380$C_05037622;)Lnet/minecraft/unmapped/C_98399068;	m_40889859	createSlider	
 		p	1		x	
 		p	2		y	
@@ -8469,11 +8469,11 @@ c	net/minecraft/unmapped/C_63401380	net/minecraft/client/gui/screen/menu/world/O
 	m	(I)Lnet/minecraft/unmapped/C_04864323;	m_41121934	getElement	
 		p	1		p_1	
 	m	(Lnet/minecraft/unmapped/C_04864323;Z)V	m_56833342	setVisible	
-		p	1		p_1	
+		p	1		child	
 		p	2		p_2	
 	m	(Lnet/minecraft/unmapped/C_63401380$C_47061926;IZ)Lnet/minecraft/unmapped/C_04864323;	m_73309008	createElement	
-		p	1		p_1	
-		p	2		p_2	
+		p	1		option	
+		p	2		index	
 		p	3		p_3	
 	m	(DDI)Z	m_29843171	m_29843171	
 		p	1		p_1	
@@ -8516,8 +8516,8 @@ c	net/minecraft/unmapped/C_63401380$C_46965160	Controller
 		p	1		id	
 		p	2		value	
 	m	(ID)V	m_46743616	setValue	
-		p	1		p_1	
-		p	2		p_2	
+		p	1		id	
+		p	2		value	
 c	net/minecraft/unmapped/C_63401380$C_47061926	GeneratorOption	
 	f	I	f_67400731	id	
 	f	Ljava/lang/String;	f_41246380	message	
@@ -8673,14 +8673,14 @@ c	net/minecraft/unmapped/C_66111194	net/minecraft/client/gui/screen/menu/world/C
 		p	2		p_2	
 		p	3		p_3	
 	m	()Lnet/minecraft/unmapped/C_04864323;	m_47978329	m_47978329	
-	m	()V	m_17254699	m_17254699	
+	m	()V	m_17254699	saveAndClose	
 	m	(ILjava/lang/String;D)Ljava/lang/String;	m_62119329	m_62119329	
 		p	1		p_1	
 		p	2		p_2	
 		p	3		p_3	
 	m	(ID)Ljava/lang/String;	m_98671514	formatValue	
-		p	1		p_1	
-		p	2		p_2	
+		p	1		id	
+		p	2		value	
 	m	(ID)V	m_46743616	m_46743616	
 		p	1		p_1	
 		p	2		p_2	
@@ -8862,15 +8862,15 @@ c	net/minecraft/unmapped/C_86906788	net/minecraft/client/gui/screen/menu/world/G
 	m	(DD)V	m_83430595	m_83430595	
 		p	1		p_1	
 		p	3		p_3	
-c	net/minecraft/unmapped/C_87973290	net/minecraft/world/chunk/BlockStateStorage	
-	f	Lnet/minecraft/unmapped/C_15815210;	f_40603522	DEFAULT_STATE	
-	f	[C	f_01726111	states	
+c	net/minecraft/unmapped/C_87973290	net/minecraft/world/gen/chunk/ProtoChunk	
+	f	Lnet/minecraft/unmapped/C_15815210;	f_40603522	DEFAULT_BLOCK_STATE	
+	f	[C	f_01726111	blockStates	
 	m	()V	<init>	<init>	
-	m	(III)Lnet/minecraft/unmapped/C_15815210;	m_00123782	get	
+	m	(III)Lnet/minecraft/unmapped/C_15815210;	m_00123782	getBlockState	
 		p	1		x	
 		p	2		y	
 		p	3		z	
-	m	(IIILnet/minecraft/unmapped/C_15815210;)V	m_08622242	set	
+	m	(IIILnet/minecraft/unmapped/C_15815210;)V	m_08622242	setBlockState	
 		p	1		x	
 		p	2		y	
 		p	3		z	
@@ -8879,7 +8879,7 @@ c	net/minecraft/unmapped/C_87973290	net/minecraft/world/chunk/BlockStateStorage
 		p	0		x	
 		p	1		y	
 		p	2		z	
-	m	(II)I	m_46076471	getTop	
+	m	(II)I	m_46076471	getHeight	
 		p	1		x	
 		p	2		z	
 	m	()V	<clinit>	<clinit>	
@@ -8984,16 +8984,16 @@ c	net/minecraft/unmapped/C_98399068	net/minecraft/client/gui/screen/menu/world/G
 		p	5		p_5	
 		p	6		p_6	
 		p	8		p_8	
-		p	10		p_10	
+		p	10		value	
 		p	12		p_12	
 	m	()D	m_64730538	getValue	
 	m	(DZ)V	m_61932817	setValue	
-		p	1		p_1	
-		p	3		p_3	
+		p	1		value	
+		p	3		notify	
 	m	()D	m_08104214	getAmount	
-	m	(DD)V	m_37279642	m_37279642	
-		p	1		p_1	
-		p	3		p_3	
+	m	(DD)V	m_37279642	updateValue	
+		p	1		mouseX	
+		p	3		mouseY	
 	m	(D)V	m_05003089	setAmount	
 		p	1		p_1	
 	m	(DD)V	m_83430595	m_83430595	
@@ -9006,9 +9006,9 @@ c	net/minecraft/unmapped/C_98399068	net/minecraft/client/gui/screen/menu/world/G
 		p	7		p_7	
 c	net/minecraft/unmapped/C_98399068$C_71697550	ValueFormatter	
 	m	(ILjava/lang/String;D)Ljava/lang/String;	m_62119329	formatValue	
-		p	1		p_1	
-		p	2		p_2	
-		p	3		p_3	
+		p	1		id	
+		p	2		name	
+		p	3		value	
 c	net/minecraft/unmapped/C_02888956
 	f	Lnet/minecraft/unmapped/C_32594356;	f_43529602	CORNER_POS	
 	m	(Lnet/minecraft/unmapped/C_64041439;Ljava/util/Random;Lnet/minecraft/unmapped/C_32594356;)Z	m_85015587	m_85015587	

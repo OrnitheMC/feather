@@ -250,7 +250,7 @@ c	net/minecraft/client/Minecraft	net/minecraft/client/Minecraft
 		p	1		p_1	
 		p	2		p_2	
 	m	(Lnet/minecraft/unmapped/C_88708284;Lnet/minecraft/unmapped/C_40735137;)Lnet/minecraft/unmapped/C_88708284;	m_31810692	pickBlockEntity	
-		p	1		p_1	
+		p	1		stack	
 		p	2		blockEntity	
 	m	()Lnet/minecraft/unmapped/C_81045817;	m_11706727	getDataFixerUpper	
 	m	()F	m_01091096	getPartialTick	
@@ -603,10 +603,10 @@ c	net/minecraft/unmapped/C_03140863	net/minecraft/client/render/GameRenderer
 	f	Z	f_32350412	shadersEnabled	
 	f	I	f_72084768	frameId	
 	f	J	f_39012282	lastIconScreenshotTime	
-	f	Lnet/minecraft/unmapped/C_88708284;	f_05130525	f_05130525	
-	f	I	f_42941257	f_42941257	
-	f	F	f_99409787	f_99409787	
-	f	F	f_94132695	f_94132695	
+	f	Lnet/minecraft/unmapped/C_88708284;	f_05130525	itemOverlayStack	
+	f	I	f_42941257	itemOverlayTimer	
+	f	F	f_99409787	itemOverlayScreenX	
+	f	F	f_94132695	itemOverlayScreenY	
 	m	()V	m_08141499	tick	
 	m	(F)V	m_09175101	pick	
 		p	1		tickDelta	
@@ -693,8 +693,8 @@ c	net/minecraft/unmapped/C_03140863	net/minecraft/client/render/GameRenderer
 		p	7		pitch	
 		p	8		flipped	
 		p	9		noDepth	
-	m	(Lnet/minecraft/unmapped/C_88708284;)V	m_33193085	m_33193085	
-		p	1		p_1	
+	m	(Lnet/minecraft/unmapped/C_88708284;)V	m_33193085	displayItemOverlay	
+		p	1		stack	
 	m	(IIF)V	m_48154750	renderHandsInInventory	
 		p	1		windowWidth	
 		p	2		windowHeight	
@@ -2021,7 +2021,7 @@ c	net/minecraft/unmapped/C_27971442
 c	net/minecraft/unmapped/C_28000924	net/minecraft/client/gui/screen/game/inventory/CraftingTableScreen	
 	f	Lnet/minecraft/unmapped/C_22168528;	f_16151523	MENU_LOCATION	
 	f	Lnet/minecraft/unmapped/C_04160649;	f_65774208	recipeBook	
-	f	Z	f_39130147	f_39130147	
+	f	Z	f_39130147	hasRecipeBook	
 	f	Lnet/minecraft/unmapped/C_02713691;	f_01163371	recipeBookButton	
 	m	(FII)V	m_98661498	m_98661498	
 		p	1		p_1	
@@ -8912,7 +8912,7 @@ c	net/minecraft/unmapped/C_70699216	net/minecraft/client/gui/screen/game/invento
 	m	()Z	m_79817582	hasScrollbar	
 	m	(Lnet/minecraft/unmapped/C_87042217;)V	m_14368968	setSelectedTab	
 		p	1		tab	
-	m	(Lnet/minecraft/unmapped/C_87042217;II)Z	m_69587411	isInRow	
+	m	(Lnet/minecraft/unmapped/C_87042217;II)Z	m_69587411	isMouseOverTab	
 		p	1		tab	
 		p	2		x	
 		p	3		z	
@@ -9841,7 +9841,7 @@ c	net/minecraft/unmapped/C_17156571	net/minecraft/client/gui/screen/game/invento
 	f	Lnet/minecraft/unmapped/C_22168528;	f_50863569	MENU_LOCATION	
 	f	Lnet/minecraft/unmapped/C_87542771;	f_53671749	playerInventory	
 	f	Lnet/minecraft/unmapped/C_43616774;	f_34061304	inventory	
-	f	[I	f_81943797	f_81943797	
+	f	[I	f_81943797	BREWING_PROGRESS_HEIGHT	
 	m	(FII)V	m_98661498	m_98661498	
 		p	1		p_1	
 		p	2		p_2	
@@ -12533,16 +12533,16 @@ c	net/minecraft/unmapped/C_74688326	net/minecraft/client/render/texture/TextureA
 		p	1		value	
 	m	(F)F	m_48245514	normalizeV	
 		p	1		value	
-	m	(DII)I	m_66042313	m_66042313	
-		p	1		p_1	
-		p	3		p_3	
-		p	4		p_4	
+	m	(DII)I	m_66042313	lerpInteger	
+		p	1		t	
+		p	3		a	
+		p	4		b	
 	m	(Lnet/minecraft/unmapped/C_15233309;Z)V	m_50143004	setSize	
 		p	1		info	
 		p	2		overrideHeightWithWidth	
 	m	(Lnet/minecraft/unmapped/C_34530577;I)V	m_77037352	load	
 		p	1		resource	
-		p	2		p_2	
+		p	2		mipCount	
 c	net/minecraft/unmapped/C_74688326$03531630	03531630	
 	f	[[I	f_61810293	frames	
 	f	Lnet/minecraft/unmapped/C_74688326;	f_50793107	sprite	
@@ -16128,7 +16128,7 @@ c	net/minecraft/realms/RealmsServerAddress	net/minecraft/realms/RealmsServerAddr
 	m	(Ljava/lang/String;)Lnet/minecraft/realms/RealmsServerAddress;	m_68431541	parse	
 		p	0		address	
 c	net/minecraft/realms/RealmsSharedConstants	net/minecraft/realms/RealmsSharedConstants	
-	f	I	f_91242517	f_91242517	
+	f	I	f_91242517	PROTOCOL_VERSION	
 	f	I	f_24381520	f_24381520	
 	f	Ljava/lang/String;	f_62794025	MC_VERSION	
 	f	[C	f_65236241	INVALID_FILE_CHARS	
@@ -21479,11 +21479,11 @@ c	net/minecraft/unmapped/C_84981749	net/minecraft/client/util/IntegerBuffer
 		p	0		i	
 	m	()V	<clinit>	<clinit>	
 c	net/minecraft/realms/RealmsBufferBuilder	net/minecraft/realms/RealmsBufferBuilder	
-	f	Lnet/minecraft/unmapped/C_93396801;	f_93408902	f_93408902	
+	f	Lnet/minecraft/unmapped/C_93396801;	f_93408902	delegate	
 	m	(Lnet/minecraft/unmapped/C_93396801;)V	<init>	<init>	
 		p	1		p_1	
 	m	(Lnet/minecraft/unmapped/C_93396801;)Lnet/minecraft/realms/RealmsBufferBuilder;	m_68710469	of	
-		p	1		p_1	
+		p	1		delegate	
 	m	(FFF)V	m_19672532	sortQuads	
 		p	1		cameraX	
 		p	2		cameraY	
@@ -23147,7 +23147,7 @@ c	net/minecraft/unmapped/C_87689598	net/minecraft/client/world/color/ItemColor
 		p	1		item	
 		p	2		tint	
 c	net/minecraft/unmapped/C_88672107
-	m	()Lnet/minecraft/unmapped/C_88672107;	m_28433175	opposite	
+	m	()Lnet/minecraft/unmapped/C_88672107;	m_28433175	getOpposite	
 c	net/minecraft/unmapped/C_90575093	net/minecraft/client/render/model/entity/TridentModel	
 	f	Lnet/minecraft/unmapped/C_94760802;	f_07234781	pole	
 	f	Lnet/minecraft/unmapped/C_94760802;	f_79217997	fork	
@@ -23313,7 +23313,7 @@ c	net/minecraft/unmapped/C_03775053	net/minecraft/client/gui/screen/game/Structu
 		p	1		s	
 	m	(Ljava/lang/String;)F	m_90350494	parseIntegrity	
 		p	1		s	
-	m	(CI)Z	m_99181040	shouldHandleNameFieldKeyPressed	
+	m	(CI)Z	m_99181040	isValidCharInStructureName	
 		p	0		chr	
 		p	1		key	
 c	net/minecraft/unmapped/C_03775053$86316509	86316509	
@@ -24486,12 +24486,12 @@ c	net/minecraft/unmapped/C_28758316	net/minecraft/client/gui/screen/menu/advance
 		p	2		y	
 		p	3		width	
 		p	4		height	
-		p	5		p_5	
+		p	5		cornerSize	
 		p	6		p_6	
 		p	7		p_7	
 		p	8		u	
 		p	9		v	
-	m	(IIIIIIII)V	m_63591410	m_63591410	
+	m	(IIIIIIII)V	m_63591410	drawTextureSliced	
 		p	1		x0	
 		p	2		y0	
 		p	3		x1	
