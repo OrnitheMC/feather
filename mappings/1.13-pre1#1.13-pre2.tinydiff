@@ -39,8 +39,8 @@ c	net/minecraft/unmapped/C_14917579
 		p	1		p_1	dirty
 c	net/minecraft/unmapped/C_18811114
 	m	(Lnet/minecraft/unmapped/C_49764715;Lnet/minecraft/unmapped/C_32594356;)Z	m_55409962	removeWater	
-		p	1		p_1	
-		p	2		p_2	
+		p	1		world	
+		p	2		pos	
 	m	(Lnet/minecraft/unmapped/C_64041439;Lnet/minecraft/unmapped/C_32594356;)Z	m_55409962		removeWater
 		p	1			p_1
 		p	2			p_2
@@ -406,21 +406,22 @@ c	net/minecraft/unmapped/C_56940968$C_47783452
 c	net/minecraft/unmapped/C_60046810
 	f	Ljava/io/File;	f_11727908	generatedDir	
 	f	Ljava/nio/file/Path;	f_11727908		generatedDir
-	m	(Lnet/minecraft/unmapped/C_22168528;)Z	m_49065769	loadGeneratedStructure	
-		p	1		location	
-	m	(Lnet/minecraft/unmapped/C_22168528;Ljava/io/InputStream;)V	m_47396307	loadStructure	
-		p	1		location	
-		p	2		in	
-	m	(Lnet/minecraft/unmapped/C_22168528;)Lnet/minecraft/unmapped/C_24005025;	m_39098559		get
-		p	1			location
-	m	(Lnet/minecraft/unmapped/C_22168528;)Lnet/minecraft/unmapped/C_24005025;	m_49065769		loadGeneratedStructure
-		p	1			location
-	m	(Ljava/io/InputStream;)Lnet/minecraft/unmapped/C_24005025;	m_47396307		loadStructure
+	m	(Lnet/minecraft/unmapped/C_22168528;)Z	m_49065769	loadFromGenerated	
+		p	1		key	
+	m	(Lnet/minecraft/unmapped/C_22168528;Ljava/io/InputStream;)V	m_47396307	readStructure	
+		p	1		key	
+		p	2		is	
+	m	(Lnet/minecraft/unmapped/C_22168528;)Lnet/minecraft/unmapped/C_24005025;	m_39098559		getStructure
+		p	1			key
+	m	(Lnet/minecraft/unmapped/C_22168528;)Lnet/minecraft/unmapped/C_24005025;	m_49065769		loadFromGenerated
+		p	1			key
+	m	(Ljava/io/InputStream;)Lnet/minecraft/unmapped/C_24005025;	m_47396307		readStructure
 		p	1			in
-	m	(Ljava/nio/file/Path;)V	m_92899994		m_92899994
-		p	0			p_0
+	m	(Ljava/nio/file/Path;)V	m_92899994		validatePath
+		p	0			path
 	m	(Lnet/minecraft/unmapped/C_22168528;)Lnet/minecraft/unmapped/C_24005025;	m_80392595		m_80392595
-		p	1			p_1
+		p	1			_key
+	m	(Lnet/minecraft/unmapped/C_22168528;)Lnet/minecraft/unmapped/C_24005025;	m_38912998	getStructure	loadFromResources
 c	net/minecraft/unmapped/C_67723619
 	m	(Ljava/util/HashMap;)V	m_46381780		m_46381780
 		p	0			p_0
@@ -462,7 +463,7 @@ c	net/minecraft/unmapped/C_29310018
 c	net/minecraft/unmapped/C_67687371
 	m	()V	m_82069776		m_82069776
 c	net/minecraft/unmapped/C_52369375
-	f	Lcom/google/common/base/Joiner;	f_19310064	f_19310064	
+	f	Lcom/google/common/base/Joiner;	f_19310064	TYPE_JOINER	
 	f	Lnet/minecraft/unmapped/C_72103717;	f_38610970	id	
 	f	Lnet/minecraft/unmapped/C_15209761;	f_38610970		id
 	m	(Lnet/minecraft/unmapped/C_22168528;Lnet/minecraft/unmapped/C_62651620;Lnet/minecraft/unmapped/C_17703117;Lnet/minecraft/unmapped/C_05104102;Lnet/minecraft/unmapped/C_01724821;)V	<init>	<init>	
@@ -571,33 +572,33 @@ c	net/minecraft/unmapped/C_29689164
 	m	(Ljava/util/HashMap;)V	m_39609277		m_39609277
 		p	0			p_0
 c	net/minecraft/unmapped/C_36170522
-	m	(ILjava/lang/String;Ljava/lang/String;)V	m_87541892	m_87541892	
-		p	0		p_0	
-		p	1		p_1	
-		p	2		p_2	
-	m	(Ljava/lang/String;I)V	m_86358973	m_86358973	
-		p	0		p_0	
-		p	1		p_1	
-	m	(ILjava/lang/String;)V	m_28007900	m_28007900	
-		p	0		p_0	
-		p	1		p_1	
-	m	(ILjava/lang/String;)V	m_53756464	m_53756464	
-		p	0		p_0	
-		p	1		p_1	
-	m	(Ljava/util/Map;ILjava/lang/String;Ljava/lang/String;)V	m_87541892		m_87541892
+	m	(ILjava/lang/String;Ljava/lang/String;)V	m_87541892	registerSkullFlattening	
+		p	0		id	
+		p	1		name	
+		p	2		type	
+	m	(Ljava/lang/String;I)V	m_86358973	registerDoorFlattening	
+		p	0		name	
+		p	1		id	
+	m	(ILjava/lang/String;)V	m_28007900	registerBedFlattening	
+		p	0		id	
+		p	1		name	
+	m	(ILjava/lang/String;)V	m_53756464	registerBannerFlattening	
+		p	0		id	
+		p	1		name	
+	m	(Ljava/util/Map;ILjava/lang/String;Ljava/lang/String;)V	m_87541892		registerSkullFlattening
 		p	0			p_0
 		p	1			p_1
 		p	2			p_2
 		p	3			p_3
-	m	(Ljava/util/Map;Ljava/lang/String;I)V	m_86358973		m_86358973
+	m	(Ljava/util/Map;Ljava/lang/String;I)V	m_86358973		registerDoorFlattening
 		p	0			p_0
 		p	1			p_1
 		p	2			p_2
-	m	(Ljava/util/Map;ILjava/lang/String;)V	m_28007900		m_28007900
+	m	(Ljava/util/Map;ILjava/lang/String;)V	m_28007900		registerBedFlattening
 		p	0			p_0
 		p	1			p_1
 		p	2			p_2
-	m	(Ljava/util/Map;ILjava/lang/String;)V	m_53756464		m_53756464
+	m	(Ljava/util/Map;ILjava/lang/String;)V	m_53756464		registerBannerFlattening
 		p	0			p_0
 		p	1			p_1
 		p	2			p_2
@@ -849,7 +850,7 @@ c	net/minecraft/unmapped/C_82106510
 		p	5			p_5
 		p	6			p_6
 c	net/minecraft/unmapped/C_86208619
-	f	[Lnet/minecraft/unmapped/C_28786548;	f_98095266	f_98095266	
+	f	[Lnet/minecraft/unmapped/C_28786548;	f_98095266	HORIZONTAL_DIRECTIONS	
 	m	()V	<clinit>	<clinit>	
 c	net/minecraft/unmapped/C_89664854
 	m	(Lnet/minecraft/unmapped/C_40221722;Lnet/minecraft/unmapped/C_64041439;Lnet/minecraft/unmapped/C_68896930;[Lnet/minecraft/unmapped/C_66993538;II)Lnet/minecraft/unmapped/C_66993538;	m_78823569	m_78823569	
@@ -930,7 +931,7 @@ c	net/minecraft/unmapped/C_05446286
 c	net/minecraft/unmapped/C_07618270
 	m	(Ljava/util/ArrayList;I)Lnet/minecraft/unmapped/C_90959896;	m_12657848	m_12657848	
 		p	0		p_0	
-		p	1		p_1	
+		p	1		i	
 	m	(Ljava/util/List;I)Lnet/minecraft/unmapped/C_90959896;	m_12657848		m_12657848
 		p	0			p_0
 		p	1			p_1

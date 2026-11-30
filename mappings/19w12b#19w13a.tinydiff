@@ -125,7 +125,7 @@ c	net/minecraft/unmapped/C_47909326
 		p	8			p_8
 	m	()I	m_99824040		m_99824040
 c	net/minecraft/unmapped/C_72103717
-	f	Z	f_07646626		f_07646626
+	f	Z	f_07646626		immuneToFire
 	m	(Lnet/minecraft/unmapped/C_72103717$C_34376702;Lnet/minecraft/unmapped/C_70943525;ZZLcom/mojang/datafixers/types/Type;Lnet/minecraft/unmapped/C_40419101;)V	<init>	<init>	
 		p	1		p_1	
 		p	2		p_2	
@@ -134,17 +134,17 @@ c	net/minecraft/unmapped/C_72103717
 		p	5		p_5	
 		p	6		p_6	
 	m	(Lnet/minecraft/unmapped/C_72103717$C_34376702;Lnet/minecraft/unmapped/C_70943525;ZZZLcom/mojang/datafixers/types/Type;Lnet/minecraft/unmapped/C_40419101;)V	<init>		<init>
-		p	1			p_1
-		p	2			p_2
-		p	3			p_3
-		p	4			p_4
-		p	5			p_5
-		p	6			p_6
-		p	7			p_7
-	m	()Z	m_03533563		m_03533563
+		p	1			factory
+		p	2			category
+		p	3			serializable
+		p	4			summonable
+		p	5			immuneToFire
+		p	6			type
+		p	7			dimensions
+	m	()Z	m_03533563		isImmuneToFire
 c	net/minecraft/unmapped/C_72103717$C_55525881
-	f	Z	f_95540244		f_95540244
-	m	()Lnet/minecraft/unmapped/C_72103717$C_55525881;	m_41929949		m_41929949
+	f	Z	f_95540244		immuneToFire
+	m	()Lnet/minecraft/unmapped/C_72103717$C_55525881;	m_41929949		immuneToFire
 c	net/minecraft/unmapped/C_80955943
 	m	(Lnet/minecraft/unmapped/C_81076805;)Z	m_60887513	isSelected	
 		p	1		pack	
@@ -676,9 +676,9 @@ c	net/minecraft/unmapped/C_20463058$C_50908866	PresetsListWidget
 		p	3		u	
 		p	4		v	
 	m	(IILnet/minecraft/unmapped/C_98888256;)V	m_11900145	renderEntry	
-		p	1		p_1	
-		p	2		p_2	
-		p	3		p_3	
+		p	1		x	
+		p	2		y	
+		p	3		item	
 	m	(IIIIZF)V	m_79286027	m_79286027	
 		p	1		p_1	
 		p	2		p_2	
@@ -766,10 +766,10 @@ c	net/minecraft/unmapped/C_11429682
 		p	0		path	
 	m	(Ljava/nio/file/Path;)Z	m_77902814	isLegalPath	
 		p	0		path	
-	m	(Ljava/nio/file/Path;Ljava/lang/String;Ljava/lang/String;)Ljava/nio/file/Path;	m_60216741	m_60216741	
-		p	0		p_0	
-		p	1		p_1	
-		p	2		p_2	
+	m	(Ljava/nio/file/Path;Ljava/lang/String;Ljava/lang/String;)Ljava/nio/file/Path;	m_60216741	getPath	
+		p	0		dir	
+		p	1		fileName	
+		p	2		extension	
 c	net/minecraft/unmapped/C_22168528
 	m	(Ljava/lang/String;)Z	m_32044625		m_32044625
 		p	0			p_0
@@ -1686,10 +1686,10 @@ c	net/minecraft/unmapped/C_45723909
 c	net/minecraft/unmapped/C_59233200
 	m	(Lnet/minecraft/unmapped/C_46108969;Lnet/minecraft/unmapped/C_32594356;)Z	m_45019307	canBeGrass	
 		p	0		p_0	
-		p	1		p_1	
+		p	1		pos	
 	m	(Lnet/minecraft/unmapped/C_46108969;Lnet/minecraft/unmapped/C_32594356;)Z	m_53374580	canSpread	
 		p	0		p_0	
-		p	1		p_1	
+		p	1		pos	
 	m	(Lnet/minecraft/unmapped/C_15815210;Lnet/minecraft/unmapped/C_46108969;Lnet/minecraft/unmapped/C_32594356;)Z	m_45019307		canBeGrass
 		p	0			p_0
 		p	1			p_1
@@ -1707,8 +1707,8 @@ c	net/minecraft/unmapped/C_89810852
 		p	1			p_1
 		p	2			p_2
 c	net/minecraft/unmapped/C_68193274
-	f	Ljava/util/List;	f_76240738	f_76240738	
-	f	[Lnet/minecraft/unmapped/C_22168528;	f_10458329	f_10458329	
+	f	Ljava/util/List;	f_76240738	selectedBiomes	
+	f	[Lnet/minecraft/unmapped/C_22168528;	f_10458329	availableBiomes	
 	f	Lnet/minecraft/unmapped/C_74087615;	f_55190818		f_55190818
 	m	(Lnet/minecraft/unmapped/C_68193274;)[Lnet/minecraft/unmapped/C_22168528;	m_10531135	m_10531135	
 		p	0		p_0	
@@ -1717,9 +1717,9 @@ c	net/minecraft/unmapped/C_68193274
 	m	(Lnet/minecraft/unmapped/C_22168528;Lnet/minecraft/unmapped/C_22168528;)I	m_56086991	m_56086991	
 		p	0		p_0	
 		p	1		p_1	
-	m	(Lnet/minecraft/unmapped/C_74087615;)V	m_31221661	m_31221661	
+	m	(Lnet/minecraft/unmapped/C_74087615;)V	m_31221661	setGeneratorOptions	
 		p	1		p_1	
-	m	()V	m_31221661		m_31221661
+	m	()V	m_31221661		setGeneratorOptions
 	m	(Lnet/minecraft/unmapped/C_22168528;Lnet/minecraft/unmapped/C_68193274$C_52739975$C_77261654;)Z	m_74952709		m_74952709
 		p	0			p_0
 		p	1			p_1

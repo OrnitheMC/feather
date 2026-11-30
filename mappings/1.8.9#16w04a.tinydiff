@@ -3839,17 +3839,17 @@ c	net/minecraft/unmapped/C_62858513$C_51190638	ChunkData
 	f	I	f_97434787	sections	
 	m	()V	<init>	<init>	
 c	net/minecraft/unmapped/C_63704535
-	f	Z	f_16072174	reset	
-	f	I	f_97198123	currentMessageId	
-	f	Ljava/util/List;	f_73116063	messageHistory	
-	f	Z	f_20847942	completed	
+	f	Z	f_16072174	commandSuggestionsValid	
+	f	I	f_97198123	currentCommandSuggestion	
+	f	Ljava/util/List;	f_73116063	commandSuggestions	
+	f	Z	f_20847942	commandSuggestionsPending	
 	f	Lnet/minecraft/unmapped/C_76849813;	f_78256451		commandSuggestions
-	m	()V	m_90567152	reset	
-	m	(Ljava/lang/String;Ljava/lang/String;)V	m_63691428	goThroughHistory	
-		p	1		text	
-		p	2		cursor	
-	m	([Ljava/lang/String;)V	m_61836526	setMessageHistory	
-		p	1		messages	
+	m	()V	m_90567152	useCommandSuggestion	
+	m	(Ljava/lang/String;Ljava/lang/String;)V	m_63691428	requestCommandSuggestions	
+		p	1		command	
+		p	2		remainder	
+	m	([Ljava/lang/String;)V	m_61836526	acceptCommandSuggestions	
+		p	1		suggestions	
 	m	([Ljava/lang/String;)V	m_08851012		m_08851012
 		p	1			p_1
 c	net/minecraft/unmapped/C_63704535$C_65287936		CommandSuggestions
@@ -4534,9 +4534,9 @@ c	net/minecraft/unmapped/C_74425583
 	m	()V	m_91988068		m_91988068
 	m	()Lnet/minecraft/unmapped/C_88672107;	m_82780045		getMainArm
 	m	()Z	m_73195969		isUsingItem
-	m	()Lnet/minecraft/unmapped/C_31276856;	m_60648870		getHandInUse
+	m	()Lnet/minecraft/unmapped/C_31276856;	m_60648870		getActiveHand
 	m	()V	m_74084220		tickUsingItem
-	m	(Lnet/minecraft/unmapped/C_31276856;)V	m_00971184		setHandInUse
+	m	(Lnet/minecraft/unmapped/C_31276856;)V	m_00971184		setActiveHand
 		p	1			hand
 	m	(Lnet/minecraft/unmapped/C_63353360;)V	m_36524865		m_36524865
 		p	1			p_1
@@ -8423,7 +8423,7 @@ c	net/minecraft/unmapped/C_89634238
 		p	1			id
 		p	2			effect
 	m	(Lnet/minecraft/unmapped/C_64041439;)Lnet/minecraft/unmapped/C_42232651;	m_09186151		getEntity
-		p	1			getEntity
+		p	1			world
 	m	()Lnet/minecraft/unmapped/C_26934808;	m_98740011		getEffect
 c	net/minecraft/unmapped/C_90193225
 	m	(I)V	<init>	<init>	
@@ -10084,7 +10084,7 @@ c	net/minecraft/unmapped/C_60757581$87413105
 	m	(Lnet/minecraft/unmapped/C_40996800;)Ljava/lang/Double;	apply		apply
 		p	1			p_1
 	m	(Ljava/lang/Object;)Ljava/lang/Object;	apply		apply
-		p	1			p_1
+		p	1			target
 c	net/minecraft/unmapped/C_60757581$27061273		27061273
 	f	Lcom/google/common/base/Predicate;	f_25989679		f_25989679
 	f	Lnet/minecraft/unmapped/C_60757581;	f_58615674		f_58615674
@@ -12751,13 +12751,13 @@ c	net/minecraft/unmapped/C_74688326
 		p	1			resource
 		p	2			mipCount
 c	net/minecraft/unmapped/C_83717615
-	m	(Lnet/minecraft/unmapped/C_22168528;I)Lnet/minecraft/unmapped/C_22168528;	m_58991035	getResourceId	
-		p	1		textureId	
+	m	(Lnet/minecraft/unmapped/C_22168528;I)Lnet/minecraft/unmapped/C_22168528;	m_58991035	getResourceLocation	
+		p	1		name	
 		p	2		mipmaps	
 	m	(Lnet/minecraft/unmapped/C_52500310;Lnet/minecraft/unmapped/C_74688326;)Z	m_68069863		loadSprite
 		p	1			resourceManager
 		p	2			sprite
-	m	(Lnet/minecraft/unmapped/C_74688326;)Lnet/minecraft/unmapped/C_22168528;	m_58991035		getResourceId
+	m	(Lnet/minecraft/unmapped/C_74688326;)Lnet/minecraft/unmapped/C_22168528;	m_58991035		getResourceLocation
 		p	1			sprite
 c	net/minecraft/unmapped/C_32220415
 c	net/minecraft/unmapped/C_32220415$10164769
@@ -14571,11 +14571,11 @@ c	net/minecraft/unmapped/C_15587800	net/minecraft/client/gui/screen/menu/twitch/
 		p	3		p_3	
 	m	(Lnet/minecraft/unmapped/C_85125467;)V	m_30778170	m_30778170	
 		p	1		p_1	
-	m	(Ljava/lang/String;)V	m_42386135	m_42386135	
-		p	1		p_1	
+	m	(Ljava/lang/String;)V	m_42386135	openLink	
+		p	1		link	
 	m	()V	<clinit>	<clinit>	
 	m	(Lnet/minecraft/unmapped/C_85740840;)V	m_90754652	m_90754652	
-		p	0		p_0	
+		p	0		parent	
 	m	(Lnet/minecraft/unmapped/C_85740840;Lnet/minecraft/unmapped/C_15587800$C_94824997;Ljava/util/List;)V	<init>	<init>	
 		p	1		parent	
 		p	2		reason	
@@ -14631,8 +14631,8 @@ c	net/minecraft/unmapped/C_53777004	net/minecraft/client/twitch/TwitchChat
 	f	Lnet/minecraft/unmapped/C_53777004$C_48571580;	f_39074795	f_39074795	
 	f	Lnet/minecraft/unmapped/C_53777004$C_48571580;	f_08015605	tokenization	
 	f	Ltv/twitch/chat/ChatEmoticonData;	f_37279747	emoticonData	
-	f	I	f_93526027	f_93526027	
-	f	I	f_75330054	f_75330054	
+	f	I	f_93526027	messageFlushInterval	
+	f	I	f_75330054	userChangeEventInterval	
 	f	Ltv/twitch/chat/IChatAPIListener;	f_41639368	apiListener	
 	m	(Lnet/minecraft/unmapped/C_53777004$C_11621341;)V	m_18846472	setListener	
 		p	1		listener	
@@ -14645,7 +14645,7 @@ c	net/minecraft/unmapped/C_53777004	net/minecraft/client/twitch/TwitchChat
 	m	()V	<init>	<init>	
 	m	(Ljava/lang/String;)Z	m_34710919	connectChannel	
 		p	1		channel	
-	m	()Z	m_11176461	m_11176461	
+	m	()Z	m_11176461	startShutdown	
 	m	()V	m_56903790	update	
 	m	(Ljava/lang/String;)V	m_60210825	error	
 		p	1		error	
@@ -14662,9 +14662,9 @@ c	net/minecraft/unmapped/C_53777004	net/minecraft/client/twitch/TwitchChat
 	m	(Ljava/lang/String;)Z	m_79832007	disconnectChannel	
 		p	1		channel	
 	m	()V	m_74973967	shutdown	
-	m	(Ljava/lang/String;Ljava/lang/String;)Z	m_24166999	m_24166999	
-		p	1		p_1	
-		p	2		p_2	
+	m	(Ljava/lang/String;Ljava/lang/String;)Z	m_24166999	sendMessage	
+		p	1		channel	
+		p	2		message	
 	m	(Lnet/minecraft/unmapped/C_53777004$C_88252199;)V	m_67570712	setState	
 		p	1		state	
 	m	()V	m_99739701	downloadEmoticonData	
@@ -14696,11 +14696,11 @@ c	net/minecraft/unmapped/C_53777004$C_11621341	Listener
 		p	3		p_3	
 		p	4		p_4	
 	m	(Ljava/lang/String;)V	m_24360095	joinedChannel	
-		p	1		p_1	
+		p	1		channel	
 	m	(Ljava/lang/String;)V	m_51570762	leftChannel	
-		p	1		p_1	
+		p	1		channel	
 	m	(Ljava/lang/String;Ljava/lang/String;)V	m_81051277	chatCleared	
-		p	1		p_1	
+		p	1		channel	
 		p	2		p_2	
 	m	(Ljava/lang/String;)V	m_08632131	m_08632131	
 		p	1		p_1	
@@ -14822,9 +14822,9 @@ c	net/minecraft/unmapped/C_62111125	net/minecraft/client/gui/overlay/StreamOverl
 	m	(II)V	m_29163078	render	
 		p	1		x	
 		p	2		y	
-	m	(IIII)V	m_17429747	m_17429747	
-		p	1		p_1	
-		p	2		p_2	
+	m	(IIII)V	m_17429747	renderStreamIndicator	
+		p	1		x	
+		p	2		y	
 		p	3		p_3	
 		p	4		p_4	
 	m	()I	m_83289373	m_83289373	
@@ -15117,7 +15117,7 @@ c	net/minecraft/unmapped/C_97442416	net/minecraft/client/twitch/BroadcastControl
 	f	J	f_76356195	f_76356195	
 	f	Lnet/minecraft/unmapped/C_97845488;	f_91399632	ingestTester	
 	f	Ltv/twitch/ErrorCode;	f_86082444	initializationError	
-	f	Ljava/lang/String;	f_84390501	f_84390501	
+	f	Ljava/lang/String;	f_84390501	lastErrorMessage	
 	f	Lnet/minecraft/unmapped/C_31217045;	f_46587524	ERRORS	
 	f	Ltv/twitch/broadcast/IStreamCallbacks;	f_78309460	f_78309460	
 	f	Ltv/twitch/broadcast/IStatCallbacks;	f_32741957	f_32741957	
@@ -15493,16 +15493,16 @@ c	net/minecraft/unmapped/C_68458370	net/minecraft/client/twitch/TwitchStream
 	m	()I	m_24633606	getViewerCount	
 	m	()Z	m_78750311	m_78750311	
 	m	()Ljava/lang/String;	m_68272713	getChannel	
-	m	(Ljava/lang/String;)Ltv/twitch/chat/ChatUserInfo;	m_98822256	m_98822256	
+	m	(Ljava/lang/String;)Ltv/twitch/chat/ChatUserInfo;	m_98822256	getUserInfo	
 		p	1		p_1	
-	m	(Ljava/lang/String;)V	m_60493283	m_60493283	
-		p	1		p_1	
+	m	(Ljava/lang/String;)V	m_60493283	sendMessage	
+		p	1		message	
 	m	()Z	m_47846141	m_47846141	
 	m	()Ltv/twitch/ErrorCode;	m_95287937	m_95287937	
 	m	()Z	m_43446256	isLoggedIn	
 	m	(Z)V	m_81426620	m_81426620	
 		p	1		p_1	
-	m	()Z	m_45342130	m_45342130	
+	m	()Z	m_45342130	isMicMuted	
 	m	()Lnet/minecraft/unmapped/C_68458370$C_20062123;	m_79815175	getErrorReason	
 	m	(Lnet/minecraft/unmapped/C_72656699;JJ)V	m_12137797	sendSpanMetadata	
 		p	1		metadata	
@@ -15579,10 +15579,10 @@ c	net/minecraft/unmapped/C_49799313
 		p	1			name
 c	net/minecraft/realms/RealmsScreen
 	m	(Ljava/lang/String;III)V	m_98954388	drawString	
-		p	1		p_1	
-		p	2		p_2	
-		p	3		p_3	
-		p	4		p_4	
+		p	1		text	
+		p	2		x	
+		p	3		y	
+		p	4		color	
 	m	(Ljava/lang/String;IIIZ)V	m_13183191	drawString	
 		p	1		p_1	
 		p	2		p_2	
@@ -20921,15 +20921,15 @@ c	net/minecraft/unmapped/C_41475223		net/minecraft/server/network/ServerItemCool
 		p	2			p_2
 	m	(Lnet/minecraft/unmapped/C_98888256;)V	m_69787701		m_69787701
 		p	1			p_1
-c	net/minecraft/unmapped/C_41540958		net/minecraft/world/gen/loot/LootTables
+c	net/minecraft/unmapped/C_41540958		net/minecraft/world/gen/loot/LootTableManager
 	f	Lorg/apache/logging/log4j/Logger;	f_98171616		LOGGER
 	f	Lcom/google/gson/Gson;	f_56456101		GSON
 	f	Lcom/google/common/cache/LoadingCache;	f_76436709		lootTables
-	f	Ljava/io/File;	f_50446056		dir
+	f	Ljava/io/File;	f_50446056		directory
 	m	(Ljava/io/File;)V	<init>		<init>
-		p	1			dir
-	m	(Lnet/minecraft/unmapped/C_22168528;)Lnet/minecraft/unmapped/C_87749227;	m_22591799		get
-		p	1			id
+		p	1			directory
+	m	(Lnet/minecraft/unmapped/C_22168528;)Lnet/minecraft/unmapped/C_87749227;	m_22591799		getLootTable
+		p	1			key
 	m	()V	m_38122463		reload
 	m	()Lorg/apache/logging/log4j/Logger;	m_15522554		m_15522554
 	m	(Lnet/minecraft/unmapped/C_41540958;)Ljava/io/File;	m_38135173		m_38135173
@@ -20943,10 +20943,10 @@ c	net/minecraft/unmapped/C_41540958$C_84618212		CacheLoader
 		p	1			p_1
 	m	(Lnet/minecraft/unmapped/C_22168528;)Lnet/minecraft/unmapped/C_87749227;	load		load
 		p	1			p_1
-	m	(Lnet/minecraft/unmapped/C_22168528;)Lnet/minecraft/unmapped/C_87749227;	m_48211855		loadFromDir
-		p	1			id
+	m	(Lnet/minecraft/unmapped/C_22168528;)Lnet/minecraft/unmapped/C_87749227;	m_48211855		loadFromDirectory
+		p	1			key
 	m	(Lnet/minecraft/unmapped/C_22168528;)Lnet/minecraft/unmapped/C_87749227;	m_19070257		loadFromAssets
-		p	1			id
+		p	1			key
 	m	(Ljava/lang/Object;)Ljava/lang/Object;	load		load
 		p	1			key
 	m	(Lnet/minecraft/unmapped/C_41540958;Lnet/minecraft/unmapped/C_41540958$95982984;)V	<init>		<init>
@@ -22212,25 +22212,25 @@ c	net/minecraft/unmapped/C_59410434		net/minecraft/util/datafix/fixes/MinecartId
 		p	1			p_1
 	m	()V	<clinit>		<clinit>
 c	net/minecraft/unmapped/C_60046810		net/minecraft/world/gen/structure/template/StructureManager
-	f	Ljava/util/Map;	f_24577850		templates
+	f	Ljava/util/Map;	f_24577850		structures
 	f	Ljava/lang/String;	f_25044055		dir
 	m	()V	<init>		<init>
 	m	(Ljava/lang/String;)V	<init>		<init>
 		p	1			dir
 	m	(Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/unmapped/C_22168528;)Lnet/minecraft/unmapped/C_24005025;	m_38912998		getStructure
 		p	1			server
-		p	2			location
-	m	(Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/unmapped/C_22168528;)Z	m_26243604		loadFromNbt
+		p	2			key
+	m	(Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/unmapped/C_22168528;)Z	m_26243604		loadStructure
 		p	1			server
 		p	2			location
-	m	(Lnet/minecraft/unmapped/C_22168528;)Z	m_49065769		loadGeneratedStructure
-		p	1			location
-	m	(Ljava/lang/String;Ljava/io/InputStream;)V	m_47396307		loadStructure
-		p	1			path
+	m	(Lnet/minecraft/unmapped/C_22168528;)Z	m_49065769		loadFromAssets
+		p	1			key
+	m	(Ljava/lang/String;Ljava/io/InputStream;)V	m_47396307		readStructure
+		p	1			key
 		p	2			is
-	m	(Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/unmapped/C_22168528;)Z	m_27687750		save
+	m	(Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/unmapped/C_22168528;)Z	m_27687750		saveStructure
 		p	1			server
-		p	2			location
+		p	2			key
 c	net/minecraft/unmapped/C_60576299		net/minecraft/entity/living/mob/monster/boss/dragon/LandingApproachPhase
 	f	Lnet/minecraft/unmapped/C_85604771;	f_75345696		path
 	f	Lnet/minecraft/unmapped/C_94584382;	f_36657694		target
@@ -23159,7 +23159,7 @@ c	net/minecraft/unmapped/C_76115027		net/minecraft/network/packet/c2s/play/Vehic
 c	net/minecraft/unmapped/C_76849813		net/minecraft/client/command/CommandSuggestions
 	f	Lnet/minecraft/unmapped/C_16178213;	f_07802508		chatField
 	f	Z	f_17072542		requireLeadingSlash
-	f	Z	f_05547549		replace
+	f	Z	f_05547549		valid
 	f	Z	f_73010782		pending
 	f	I	f_33775163		current
 	f	Ljava/util/List;	f_53940698		suggestions
