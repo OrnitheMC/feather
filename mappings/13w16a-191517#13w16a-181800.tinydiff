@@ -5262,7 +5262,7 @@ c	net/minecraft/unmapped/C_82920792	net/minecraft/client/render/texture/TextureM
 	f	Lnet/minecraft/unmapped/C_31402669;	f_13058868	textureImages	
 	f	Lnet/minecraft/unmapped/C_83717615;	f_57504348	blocksAtlas	
 	f	Lnet/minecraft/unmapped/C_83717615;	f_20790841	itemsAtlas	
-	f	I	f_97653173	lastBoundTexture	
+	f	I	f_97653173	boundTexture	
 	f	Ljava/nio/IntBuffer;	f_17335702	imageBuffer	
 	f	Ljava/util/Map;	f_53095405	f_53095405	
 	m	(Lnet/minecraft/unmapped/C_18996072;Lnet/minecraft/unmapped/C_76792751;)V	<init>	<init>	
@@ -5275,7 +5275,7 @@ c	net/minecraft/unmapped/C_82920792	net/minecraft/client/render/texture/TextureM
 	m	(Ljava/awt/image/BufferedImage;I)V	m_34657781	load	
 		p	1		image	
 		p	2		id	
-	m	(I)V	m_20829820	release	
+	m	(I)V	m_20829820	delete	
 		p	1		id	
 	m	(Ljava/lang/String;Ljava/lang/String;)I	m_10985437	loadHttpTexture	
 		p	1		url	
@@ -5298,7 +5298,7 @@ c	net/minecraft/unmapped/C_82920792	net/minecraft/client/render/texture/TextureM
 	m	(Ljava/awt/image/BufferedImage;[I)[I	m_88752407	readColors	
 		p	1		image	
 		p	2		colors	
-	m	([IIII)V	m_14387627	bind	
+	m	([IIII)V	m_14387627	upload	
 		p	1		colors	
 		p	2		width	
 		p	3		height	
@@ -12109,9 +12109,9 @@ c	net/minecraft/unmapped/C_42798054	net/minecraft/client/render/texture/TextureR
 		p	1		name	
 	m	(Ljava/lang/String;)Ljava/util/List;	m_34727457	create	
 		p	1		path	
-	m	(Ljava/lang/String;)Ljava/lang/String;	m_85275195	stripFileExtension	
+	m	(Ljava/lang/String;)Ljava/lang/String;	m_85275195	getTextureName	
 		p	1		path	
-	m	(Ljava/lang/String;Lnet/minecraft/unmapped/C_74530968;)Z	m_91236331	hasTexture	
+	m	(Ljava/lang/String;Lnet/minecraft/unmapped/C_74530968;)Z	m_91236331	hasTextureMetadata	
 		p	1		path	
 		p	2		pack	
 	m	(Ljava/lang/String;IIIIIIIZLjava/awt/image/BufferedImage;)Lnet/minecraft/unmapped/C_52359403;	m_85003841	register	
@@ -12327,7 +12327,7 @@ c	net/minecraft/unmapped/C_83717615	net/minecraft/client/render/texture/TextureA
 	f	Lnet/minecraft/unmapped/C_52359403;	f_92723603	texture	
 	f	Ljava/util/List;	f_44740875	animatedSprites	
 		c	All animated sprites that were successfully stitched into this texture atlas.\nSprites from {@link sourcedSprites} that could not be loaded were not stitched.	
-	f	Ljava/util/Map;	f_24984935	sourcedSprites	
+	f	Ljava/util/Map;	f_24984935	registeredSprites	
 		c	All sprites added to this texture atlas by the sprite source.	
 	m	(ILjava/lang/String;Ljava/lang/String;Ljava/awt/image/BufferedImage;)V	<init>	<init>	
 		p	1		type	
